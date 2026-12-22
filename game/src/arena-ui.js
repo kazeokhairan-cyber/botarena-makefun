@@ -311,7 +311,7 @@ export function renderLeaderboard() {
       <div class="bar-track" style="width:110px"><div class="bar-fill" style="width:${(row.points / maxPoints) * 100}%;background:${row.bot.color}"></div></div></div></td>
     <td><b>${row.averageScore.toFixed(1)}</b></td><td class="muted">${row.ordersWon}</td></tr>`).join('');
   const head = BUILT_IN_BOTS.map((b) => `<th title="${esc(botLabel(b))}">${esc(b.name.slice(0, 4))} ${b.version}</th>`).join('');
-  const matrixRows = BUILT_IN_BOTS.map((a) => `<tr><td><span class="dot" style="background:${a.color}"></span>${esc(botLabel(a))}</td>${
+  const matrixRows = BUILT_IN_BOTS.map((a) => `<tr><td><span class="dot" style="background:${a.color}"></span>${esc(a.name.slice(0, 4))} ${a.version}</td>${
     BUILT_IN_BOTS.map((b) => {
       if (a.id === b.id) return '<td class="muted">—</td>';
       const cell = league.matrix.get(`${a.id}|${b.id}`);
